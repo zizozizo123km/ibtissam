@@ -1,0 +1,111 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>هدية عيد ميلاد — إبـتسـام</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#ff6b81; --accent-2:#ffd166; --glass: rgba(255,255,255,0.06);
+      --radius:20px; --glass-2: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box;font-family:'Cairo', system-ui, sans-serif}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#08101b);color:#fff}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px}
+    .card{width:100%;max-width:900px;background:linear-gradient(180deg,var(--card),#071019);border-radius:var(--radius);padding:28px;box-shadow:0 10px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    .card:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 10% 20%, rgba(255,107,129,0.08), transparent 10%), radial-gradient(circle at 90% 80%, rgba(255,209,102,0.05), transparent 10%);mix-blend-mode:screen;pointer-events:none}
+    header{display:flex;gap:16px;align-items:center}
+    .avatar{width:110px;height:110px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:#071019;box-shadow:0 8px 30px rgba(255,107,129,0.12)}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 18px;opacity:0.95}.message{background:linear-gradient(180deg,var(--glass),var(--glass-2));border-radius:14px;padding:18px;margin-top:14px;border:1px solid rgba(255,255,255,0.04)}
+.message p{margin:8px 0;font-size:18px;line-height:1.6}
+.big-wish{font-weight:700;color:var(--accent);font-size:22px;margin-top:6px}
+
+.extras{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#ff8aa3);color:#071019;border:0}
+
+footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;opacity:0.9}
+.signature{font-size:13px}
+
+/* confetti canvas fullbleed */
+#confetti{position:absolute;inset:0;pointer-events:none}
+
+/* responsive */
+@media (max-width:640px){.avatar{width:86px;height:86px;font-size:30px}.card{padding:18px}.message p{font-size:16px}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="article" aria-label="هدية عيد ميلاد لابتسام">
+      <canvas id="confetti"></canvas>
+      <header>
+        <div class="avatar" aria-hidden>اب</div>
+        <div>
+          <h1>عيد ميلاد سعيد يا ابتسام 🎉</h1>
+          <p class="lead">لأحنّ قلب وأجمل ابتسامة عرفتها الأيام — هذا اليوم لكِ وحدك.</p>
+          <div class="big-wish">كل عام وأنتِ فرحة، نور، وراحة للناس من حولك.</div>
+        </div>
+      </header><div class="message" id="message">
+    <p>إبتسـام الغالية،</p>
+    <p>في يوم مولدك أرسل لكِ أطيب التمنيات: سنة مليانة نجاح، حب، وذكريات تضحك لها الروح. أنتِ من يعطي للحياة طعمها، فلتبقي دائماً مشرقة، شجاعة، وملهمة لكل من يعرفك.</p>
+    <p style="font-weight:700">أتمنى لكِ أياماً متكاملة مثل ابتسامتك — محملة بالفرح، الصحة، وتحقيق الأحلام.</p>
+    <p class="big-wish">عيد ميلاد سعيد يا أحلى ابتسامة! 🌹</p>
+  </div>
+
+  <div class="extras">
+    <button class="btn primary" id="playBtn">شغل مفاجأة</button>
+    <button class="btn" id="downloadBtn">حفظ كملف HTML</button>
+    <button class="btn" id="printBtn">طباعة البطاقة</button>
+  </div>
+
+  <footer>
+    <div class="signature">تحت إشراف: <strong>ناصر</strong></div>
+    <div>بتصميم هدية رقمية — افتحي واحتفلي! 🎂</div>
+  </footer>
+</div>
+
+  </div><audio id="song" src="" preload="none"></audio>
+
+  <script>
+    // ---------- Confetti (lightweight) ----------
+    const c = document.getElementById('confetti');
+    const ctx = c.getContext('2d');
+    let W, H, pieces=[];
+    function resize(){W=c.width=window.innerWidth;H=c.height=document.querySelector('.card').offsetHeight}
+    window.addEventListener('resize',resize);resize();
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function make(){for(let i=0;i<120;i++){pieces.push({x:rand(0,W),y:rand(-H,0),w:rand(6,14),h:rand(8,20),rot:rand(0,360),velY:rand(1,4),velX:rand(-1,1),col:['#ff6b81','#ffd166','#7ee8fa','#c7f9cc'][Math.floor(rand(0,4))]})}}
+    function draw(){ctx.clearRect(0,0,W,H);for(let p of pieces){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.y+=p.velY;p.x+=p.velX;p.rot+=0.7; if(p.y>H+30){p.y=-20;p.x=rand(0,W)}}requestAnimationFrame(draw)}
+    make();draw();
+
+    // ---------- Play a short tune (user must provide or we fallback) ----------
+    const song = document.getElementById('song');
+    // empty src by default — user can drag-drop or paste a URL into console
+    document.getElementById('playBtn').addEventListener('click',async()=>{
+      if(!song.src){alert('لم يتم تضمين ملف موسيقى. يمكنك إضافة رابط ملف صوتي في الكود إذا رغبت.');return}
+      try{await song.play()}catch(e){alert('المتصفح منع التشغيل التلقائي. اضغطي زر التشغيل مرة أخرى.')}
+    });
+
+    // ---------- Download self as .html ----------
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const html = `<!doctype html>`+document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='هدية-ابتسام.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // ---------- Print ----------
+    document.getElementById('printBtn').addEventListener('click',()=>{window.print()});
+
+    // ---------- Small interactive edit: change name quickly ----------
+    const avatar = document.querySelector('.avatar');
+    avatar.addEventListener('click',()=>{const name = prompt('اكتب الاسم (مثلاً: ابتسام)'); if(name){avatar.textContent = name.slice(0,2); document.querySelector('h1').textContent = `عيد ميلاد سعيد يا ${name} 🎉`; document.querySelector('.message p').textContent = `${name} الغالية،`;}})
+
+    // Accessibility: focus outline
+    document.querySelectorAll('.btn').forEach(b=>b.addEventListener('keyup',e=>{if(e.key==='Enter')b.click()}));
+  </script></body>
+</html>
